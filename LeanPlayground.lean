@@ -1,1 +1,2 @@
-import LeanPlayground.Basic
+import LeanPlayground.NaturalsDefinitions
+import LeanPlayground.NaturalsResults

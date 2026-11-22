@@ -1,13 +1,19 @@
-# lean-playground
+# Lean Mathlib Proofs
 
-## GitHub configuration
+Here I prove anything and everything I find interesting and am able to. I've begun by following the [Lean Game Server](https://adam.math.hhu.de). I cannot garuntee that my proofs are the 'best' or most efficent but I do attempt to 'optimise' the code where I can.
 
-To set up your new GitHub repository, follow these steps:
+## Proofs on the Natural Numbers
 
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
+My journey through mathematics with Lean begins in the natural numbers, using the following definitions and axioms: 
 
-After following the steps above, you can remove this section from the README file.
+With the sole exception of zero, each natural number is defined to be the successor of some other giving axioms:
+1 = succ(0)
+2 = succ(1)
+
+We define addition recusivley based on two axioms:
+add_zero - n + 0 = n
+add_succ - n + succ(m) = succ(n + m)
+
+I have proved the following theorems:
+
+succ_eq_add_one - succ(n) = n + 1
