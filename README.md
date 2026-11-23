@@ -1,19 +1,26 @@
 # Lean Mathlib Proofs
 
-Here I prove anything and everything I find interesting and am able to. I've begun by following the [Lean Game Server](https://adam.math.hhu.de). I cannot garuntee that my proofs are the 'best' or most efficent but I do attempt to 'optimise' the code where I can.
+A collection of mathematical proofs written in **Lean 4**, using the [Mathlib](https://github.com/leanprover-community/mathlib4) library.
+
+Here, I aim to prove anything and everything that I find interesting and am able to formalise. I've started my journey by following the [Lean Game Server](https://adam.math.hhu.de/). I cannot guarantee that my proofs are the most elegant or efficient solutions, but I do try to optimise my code wherever possible.
 
 ## Proofs on the Natural Numbers
 
-My journey through mathematics with Lean begins in the natural numbers, using the following definitions and axioms: 
+My journey through mathematics with Lean begins with the natural numbers (`ℕ`).
 
-With the sole exception of zero, each natural number is defined to be the successor of some other giving axioms:
-1 = succ(0)
-2 = succ(1)
+### Definitions and Axioms
 
-We define addition recusivley based on two axioms:
-add_zero - n + 0 = n
-add_succ - n + succ(m) = succ(n + m)
+With the sole exception of zero, every natural number is defined as the successor of another natural number.
 
-I have proved the following theorems:
+Addition is defined recursively using two fundamental rules:
 
-succ_eq_add_one - succ(n) = n + 1
+- `add_zero`: `n + 0 = n`
+- `add_succ`: `n + succ(m) = succ(n + m)`
+ 
+### Proved Theorems
+
+So far, I have proved the following theorem:
+
+- `succ_eq_add_one`: `succ(n) = n + 1`
+
+More proofs will be added in the future.
