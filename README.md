@@ -22,5 +22,10 @@ Addition is defined recursively using two fundamental rules:
 So far, I have proved the following theorem:
 
 - `succ_eq_add_one`: `succ(n) = n + 1`
+- `zero_add`: `0 + n = n`
+- `succ_add`: `succ(a) + b = succ(a + b)`
+- `add_comm`: `a + b = b + a` commutativity of addition
+- `add_assoc`: `(a + b) + c = a + (b + c)` associativity of addition
+- `add_right_comm`: `succ(a) + b = succ(a + b)`
 
 More proofs will be added in the future.
