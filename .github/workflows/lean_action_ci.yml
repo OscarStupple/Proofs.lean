@@ -18,4 +18,5 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: leanprover/lean-action@v1
-      - uses: leanprover-community/docgen-action@v1
+#      Document generation causes GitHub Actions to run out of memory:
+#      - uses: leanprover-community/docgen-action@v1
