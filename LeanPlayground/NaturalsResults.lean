@@ -128,4 +128,19 @@ theorem mul_assoc (a b c : Natural) : a * b * c = a * (b * c) := by
     rw [add_mul]
     rw [ih]
 
+-- powers/exponents
+
+theorem zero_pow_zero : zero ^ zero = one := by
+  rw [pow_zero]
+
+theorem zero_pow_succ (n : Natural) : zero ^ succ n = zero := by
+  rw [pow_succ]
+  rw [mul_zero]
+
+theorem pow_one (n : Natural) : n ^ one = n := by
+  rw [one_eq_succ_zero]
+  rw [pow_succ]
+  rw [pow_zero]
+  rw [one_mul]
+
 end Natural

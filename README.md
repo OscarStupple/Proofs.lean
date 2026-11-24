@@ -20,7 +20,12 @@ Addition is defined recursively using two fundamental axioms:
 Multiplication is defined simmiliarly:
 
 - `mul_zero`: `n * 0 = 0`
-- `mul_succ`: `n * succ(m) = n * m + n`
+- `mul_succ`: `n * succ(m) = (n * m) + n`
+
+And so is powering:
+
+- `pow_zero`: `n ^ 0 = 1`
+- `pow_succ`: `n ^ succ(m) = (n ^ m) * n`
 
 ### Proved Theorems
 
@@ -42,5 +47,10 @@ So far, I have proved the following theorem:
 - `mul_add`: `a * (b + c) = a * b + a * c` distributivity of multiplication
 - `add_mul`: `(a + b) * c = a * c + b * c`
 - `mul_assoc`: `(a * b) * c = a * (b * c)` associativity of addition
+
+- `pow_one`: `0 ^ 0 = 1` controversial
+- `zero_pow_succ`: `0 ^ succ(n) = 0`
+- `pow_one`: `n ^ 1 = n`
+
 
 More proofs will be added in the future.

@@ -3,6 +3,8 @@ inductive Natural where
 | succ : Natural → Natural
 deriving Nonempty
 
+-- 0 to 5
+
 def zero  : Natural := Natural.zero
 def one   : Natural := Natural.succ zero
 def two   : Natural := Natural.succ one
@@ -18,6 +20,8 @@ theorem three_eq_succ_two  : three = Natural.succ two   := rfl
 theorem four_eq_succ_three : four  = Natural.succ three := rfl
 theorem five_eq_succ_four  : five  = Natural.succ four  := rfl
 
+-- addition
+
 def add : Natural → Natural → Natural := fun n m =>
   match m with
   |  zero => n
@@ -26,10 +30,13 @@ def add : Natural → Natural → Natural := fun n m =>
 instance instAdd : Add Natural where
   add := Natural.add
 
-axiom add_zero (a : Natural) : a + zero = a
+axiom add_zero (a : Natural) :
+  a + zero = a
 
 axiom add_succ (a b : Natural) :
   a + succ b = succ (a + b)
+
+-- multiplication
 
 def mul : Natural → Natural → Natural := fun n m =>
   match m with
@@ -39,9 +46,26 @@ def mul : Natural → Natural → Natural := fun n m =>
 instance instMul : Mul Natural where
   mul := Natural.mul
 
-axiom mul_zero (a : Natural) : a * zero = zero
+axiom mul_zero (a : Natural) :
+  a * zero = zero
 
 axiom mul_succ (a b : Natural) :
   a * succ b = a * b + a
+
+-- powers
+
+def pow : Natural → Natural → Natural := fun n m =>
+  match m with
+  |  zero => one
+  |  succ m' => mul (pow n m') n
+
+instance instPow : HPow Natural Natural Natural where
+  hPow := Natural.pow
+
+axiom pow_zero (a : Natural) :
+  a ^ zero = one
+
+axiom pow_succ (a b : Natural) :
+  a ^ succ b = a ^ b * a
 
 end Natural
