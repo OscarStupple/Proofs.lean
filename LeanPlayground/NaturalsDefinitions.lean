@@ -19,9 +19,9 @@ theorem four_eq_succ_three : four  = Natural.succ three := rfl
 theorem five_eq_succ_four  : five  = Natural.succ four  := rfl
 
 def add : Natural → Natural → Natural := fun n m =>
-  match n with
-  |  Natural.zero => m
-  |  Natural.succ n' => Natural.succ (add n' m)
+  match m with
+  |  zero => n
+  |  succ m' => succ (add n m')
 
 instance instAdd : Add Natural where
   add := Natural.add
@@ -30,5 +30,18 @@ axiom add_zero (a : Natural) : a + zero = a
 
 axiom add_succ (a b : Natural) :
   a + succ b = succ (a + b)
+
+def mul : Natural → Natural → Natural := fun n m =>
+  match m with
+  |  zero => zero
+  |  succ m' => add (mul n m') n
+
+instance instMul : Mul Natural where
+  mul := Natural.mul
+
+axiom mul_zero (a : Natural) : a * zero = zero
+
+axiom mul_succ (a b : Natural) :
+  a * succ b = a * b + a
 
 end Natural

@@ -12,11 +12,16 @@ My journey through mathematics with Lean begins with the natural numbers (`ℕ`)
 
 With the sole exception of zero, every natural number is defined as the successor of another natural number.
 
-Addition is defined recursively using two fundamental rules:
+Addition is defined recursively using two fundamental axioms:
 
 - `add_zero`: `n + 0 = n`
 - `add_succ`: `n + succ(m) = succ(n + m)`
- 
+
+Multiplication is defined simmiliarly:
+
+- `mul_zero`: `n * 0 = 0`
+- `mul_succ`: `n * succ(m) = n * m + n`
+
 ### Proved Theorems
 
 So far, I have proved the following theorem:
@@ -26,6 +31,16 @@ So far, I have proved the following theorem:
 - `succ_add`: `succ(a) + b = succ(a + b)`
 - `add_comm`: `a + b = b + a` commutativity of addition
 - `add_assoc`: `(a + b) + c = a + (b + c)` associativity of addition
-- `add_right_comm`: `succ(a) + b = succ(a + b)`
+- `add_right_comm`: `(a + b) + c = (a + c) + b`
+
+- `mul_one`: `n * 1 = n`
+- `zero_mul`: `0 * n = 0`
+- `succ_mul`: `succ(a) * b = a * b + b`
+- `mul_comm`: `a * b = b * a` commutativity of multiplication
+- `one_mul`: `1 * n = n`
+- `two_mul`: `2 * n = n + n`
+- `mul_add`: `a * (b + c) = a * b + a * c` distributivity of multiplication
+- `add_mul`: `(a + b) * c = a * c + b * c`
+- `mul_assoc`: `(a * b) * c = a * (b * c)` associativity of addition
 
 More proofs will be added in the future.
