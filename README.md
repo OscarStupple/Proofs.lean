@@ -22,7 +22,7 @@ Multiplication is defined simmiliarly:
 - `mul_zero`: `n * 0 = 0`
 - `mul_succ`: `n * succ(m) = (n * m) + n`
 
-And so is powering:
+And so is exponentiation:
 
 - `pow_zero`: `n ^ 0 = 1`
 - `pow_succ`: `n ^ succ(m) = (n ^ m) * n`
@@ -51,6 +51,12 @@ So far, I have proved the following theorem:
 - `pow_one`: `0 ^ 0 = 1` controversial
 - `zero_pow_succ`: `0 ^ succ(n) = 0`
 - `pow_one`: `n ^ 1 = n`
+- `one_pow`: `1 ^ n = 1`
+- `pow_two`: `n ^ 2 = n * n`
+- `pow_add`: `n ^ (a + b) = (n ^ a) * (n ^ b)` additivity of exponents
+- `mul_pow`: `(a * b) ^ n = (a ^ n) * (b ^ n)` distributivity of exponentiation
+- `pow_pow`: `(a ^ m) ^ n = (a ^ (m * n)` multiplicativity of exponents
+
 
 
 More proofs will be added in the future.

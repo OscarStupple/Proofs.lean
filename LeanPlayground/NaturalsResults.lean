@@ -143,4 +143,67 @@ theorem pow_one (n : Natural) : n ^ one = n := by
   rw [pow_zero]
   rw [one_mul]
 
+theorem one_pow (n : Natural) : one ^ n = one := by
+  induction n with
+  | zero =>
+    rw [pow_zero]
+  | succ n' ih =>
+    rw [pow_succ]
+    rw [mul_one]
+    rw [ih]
+
+theorem pow_two (n : Natural) : n ^ two = n * n := by
+  rw [two_eq_succ_one]
+  rw [pow_succ]
+  rw [pow_one]
+
+theorem pow_add (a m n : Natural) : a ^ (m + n) = a ^ m * a ^ n := by
+  induction n with
+  | zero =>
+    rw [add_zero]
+    rw [pow_zero]
+    rw [mul_one]
+  | succ n' ih =>
+    rw [add_succ]
+    repeat rw [pow_succ]
+    rw [ih]
+    rw [mul_assoc]
+
+theorem mul_pow (a b n : Natural) : (a * b) ^ n = a ^ n * b ^ n := by
+  induction n with
+  | zero =>
+    repeat rw [pow_zero]
+    rw [mul_one]
+  | succ n' ih =>
+    repeat rw [pow_succ]
+    rw [ih]
+    rw [← mul_assoc]
+    rw [mul_assoc (a^n') (b^n') a]
+    rw [mul_comm (b^n') a]
+    repeat rw [← mul_assoc]
+
+theorem pow_pow (a m n : Natural) : (a ^ m) ^ n = a ^ (m * n) := by
+  induction n with
+  | zero =>
+    rw [mul_zero]
+    repeat rw [pow_zero]
+  | succ n' ih =>
+    rw [pow_succ]
+    rw [mul_succ]
+    rw [pow_add]
+    rw [ih]
+
+theorem add_sq (a b : Natural) : (a + b) ^ two = a ^ two + two * a * b + b ^ two := by
+  nth_rw 1 [two_eq_succ_one]
+  rw [pow_succ]
+  rw [pow_one]
+  rw [mul_add]
+  repeat rw [add_mul]
+  repeat rw [← pow_two]
+  rw [mul_comm b a]
+  rw [← add_assoc]
+  rw [add_assoc (a^two) (a*b) (a*b)]
+  rw [← two_mul]
+  rw [mul_assoc]
+
 end Natural
