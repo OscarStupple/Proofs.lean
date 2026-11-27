@@ -37,7 +37,6 @@ def mul : Natural → Natural → Natural := fun n m =>
 instance instMul : Mul Natural where
   mul := Natural.mul
 
-
 def pow : Natural → Natural → Natural := fun n m =>
   match m with
   |  zero => one
@@ -45,6 +44,13 @@ def pow : Natural → Natural → Natural := fun n m =>
 
 instance instPow : HPow Natural Natural Natural where
   hPow := Natural.pow
+
+
+def le (a b : Natural) : Prop :=
+  ∃ c : Natural, b = a + c
+
+instance instLE : LE Natural where
+  le := Natural.le
 
 -- # Axioms:
 

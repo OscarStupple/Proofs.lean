@@ -235,4 +235,121 @@ theorem succ_ne_succ (m n : Natural) (h : m ≠ n) : succ m ≠ succ n := by
   apply succ_inj
   apply h
 
+-- advanced addition
+
+theorem add_right_cancel (a b n : Natural) : a + n = b + n → a = b := by
+  intro h
+  induction n with
+  | zero =>
+    repeat rw [add_zero] at h
+    apply h
+  | succ n' ih =>
+    repeat rw [add_succ] at h
+    apply succ_inj at h
+    apply ih at h
+    apply h
+
+theorem add_left_cancel (a b n : Natural) : n + a = n + b → a = b := by
+  rw [add_comm]
+  rw [add_comm n b]
+  apply add_right_cancel
+
+theorem add_left_eq_self (x y : Natural) : x + y = y → x = zero := by
+  nth_rw 2 [← zero_add y]
+  apply add_right_cancel
+
+theorem add_right_eq_self (x y : Natural) : x + y = x → y = zero := by
+  rw [add_comm]
+  apply add_left_eq_self
+
+theorem add_right_eq_zero (a b : Natural) : a + b = zero → a = zero := by
+  intro h
+  cases b with
+  | zero =>
+    rw [add_zero] at h
+    exact h
+  | succ b' =>
+    rw [add_succ] at h
+    apply succ_ne_zero at h
+    contradiction
+
+theorem add_left_eq_zero (a b : Natural) : a + b = zero → b = zero := by
+  rw [add_comm]
+  apply add_right_eq_zero
+
+-- less than or equal to
+
+theorem le_refl (x : Natural) : x ≤ x := by
+  use zero
+  rw [add_zero]
+
+theorem zero_le (x : Natural) : zero ≤ x := by
+  use x
+  rw [zero_add]
+
+theorem le_succ_self (x : Natural) : x ≤ succ x := by
+  use one
+  rw [succ_add_one]
+
+theorem le_trans (x y z : Natural) (hxy : x ≤ y) (hyz : y ≤ z) : x ≤ z := by
+  cases hxy with
+  | intro n hn =>
+    cases hyz with
+    | intro m hm =>
+      rw [hn] at hm
+      rw [add_assoc] at hm
+      use (n + m)
+
+theorem le_zero (x : Natural) (h : x ≤ zero) : x = zero := by
+  cases h with
+  | intro n hn =>
+    symm at hn
+    apply add_right_eq_zero at hn
+    apply hn
+
+theorem le_antisymm (x y : Natural) (hxy : x ≤ y) (hyx : y ≤ x) : x = y := by
+  cases hxy with
+  | intro n hn =>
+    cases hyx with
+    | intro m hm =>
+      rw [hn] at hm
+      rw [add_assoc] at hm
+      symm at hm
+      apply add_right_eq_self at hm
+      apply add_right_eq_zero at hm
+      rw [hm] at hn
+      rw [add_zero] at hn
+      symm
+      apply hn
+
+theorem le_total (x y : Natural) : x ≤ y ∨ y ≤ x := by
+  induction x with
+  | zero =>
+    left
+    apply zero_le
+  | succ x' ih =>
+    cases ih with
+    | inr hr =>
+      right
+      cases hr with
+      | intro a ha =>
+        use succ a
+        rw [ha]
+        rw [add_succ]
+    | inl hl =>
+      cases hl with
+      | intro a ha =>
+        cases a with
+        | zero =>
+          rw [add_zero] at ha
+          right
+          rw [ha]
+          apply le_succ_self
+        | succ a' =>
+          left
+          rw [ha]
+          use a'
+          rw [add_succ]
+          rw [succ_add]
+
 end Natural

@@ -67,7 +67,22 @@ So far, I have proved the following theorems:
 - `zero_ne_one`: `0 ≠ 1`
 - `one_ne_zero`: `1 ≠ 0`
 - `succ_ne_zero`: `succ(n) ≠ 0`
-- `succ_inj`: `succ(a) = succ(b) => a = b`
-- `succ_ne_succ`: `a ≠ b => succ(a) ≠ succ(b)`
+- `succ_inj`: `succ(a) = succ(b) ⇒ a = b`
+- `succ_ne_succ`: `a ≠ b ⇒ succ(a) ≠ succ(b)`
+
+- `add_right_cancel`: `a + n = b + n ⇒ a = b`
+- `add_left_cancel`: `n + a = n + b ⇒ a = b`
+- `add_left_eq_self`: `a + b = b ⇒ a = 0`
+- `add_right_eq_self`: `a + b = b ⇒ a = 0`
+- `add_right_eq_zero`: `a + b = 0 ⇒ a = 0`
+- `add_left_eq_zero`: `a + b = 0 ⇒ b = 0`
+
+- `le_refl`: `x ≤ x` reflexivity of ≤
+- `zero_le`: `0 ≤ x`
+- `le_succ_self`: `x ≤ succ(x)`
+- `le_trans`: `x ≤ y ∧ y ≤ z ⇒ x ≤ z` transitivity of ≤
+- `le_zero`: `x ≤ 0 ⇒ x = 0`
+- `le_antisymm`: `x ≤ y ∧ y ≤ x ⇒ x = y` antisymmetry of ≤
+- `le_total`: `x ≤ y ∨ y ≤ x` totality of ≤
 
 More proofs will be added in the future.
