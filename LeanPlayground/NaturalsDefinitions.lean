@@ -1,9 +1,9 @@
+-- # Definitions
+
 inductive Natural where
 | zero : Natural
 | succ : Natural → Natural
 deriving Nonempty
-
--- 0 to 5
 
 def zero  : Natural := Natural.zero
 def one   : Natural := Natural.succ zero
@@ -14,13 +14,10 @@ def five  : Natural := Natural.succ four
 
 namespace Natural
 
-theorem one_eq_succ_zero   : one   = Natural.succ zero  := rfl
-theorem two_eq_succ_one    : two   = Natural.succ one   := rfl
-theorem three_eq_succ_two  : three = Natural.succ two   := rfl
-theorem four_eq_succ_three : four  = Natural.succ three := rfl
-theorem five_eq_succ_four  : five  = Natural.succ four  := rfl
+def pred : Natural -> Natural
+| zero => zero -- sorry
+| succ n => n
 
--- addition
 
 def add : Natural → Natural → Natural := fun n m =>
   match m with
@@ -30,29 +27,16 @@ def add : Natural → Natural → Natural := fun n m =>
 instance instAdd : Add Natural where
   add := Natural.add
 
-axiom add_zero (a : Natural) :
-  a + zero = a
-
-axiom add_succ (a b : Natural) :
-  a + succ b = succ (a + b)
-
--- multiplication
 
 def mul : Natural → Natural → Natural := fun n m =>
   match m with
   |  zero => zero
   |  succ m' => add (mul n m') n
 
+
 instance instMul : Mul Natural where
   mul := Natural.mul
 
-axiom mul_zero (a : Natural) :
-  a * zero = zero
-
-axiom mul_succ (a b : Natural) :
-  a * succ b = a * b + a
-
--- powers
 
 def pow : Natural → Natural → Natural := fun n m =>
   match m with
@@ -62,10 +46,40 @@ def pow : Natural → Natural → Natural := fun n m =>
 instance instPow : HPow Natural Natural Natural where
   hPow := Natural.pow
 
-axiom pow_zero (a : Natural) :
-  a ^ zero = one
+-- # Axioms:
 
-axiom pow_succ (a b : Natural) :
-  a ^ succ b = a ^ b * a
+-- successors
+
+theorem one_eq_succ_zero   : one   = Natural.succ zero  := rfl
+theorem two_eq_succ_one    : two   = Natural.succ one   := rfl
+theorem three_eq_succ_two  : three = Natural.succ two   := rfl
+theorem four_eq_succ_three : four  = Natural.succ three := rfl
+theorem five_eq_succ_four  : five  = Natural.succ four  := rfl
+
+theorem zero_ne_succ (n : Natural) : zero ≠ succ n := by
+  intro h
+  cases h
+
+-- predecessors
+
+theorem pred_succ (n : Natural)   : pred (succ n) = n         := rfl
+
+-- addition
+
+theorem add_zero (a : Natural)    : a + zero = a              := rfl
+
+theorem add_succ (a b : Natural)  : a + succ b = succ (a + b) := rfl
+
+-- multiplication
+
+theorem mul_zero (a : Natural)    : a * zero = zero           := rfl
+
+theorem mul_succ (a b : Natural)  : a * succ b = a * b + a    := rfl
+
+-- powers
+
+theorem pow_zero (a : Natural)    : a ^ zero = one            := rfl
+
+theorem pow_succ (a b : Natural)  : a ^ succ b = a ^ b * a    := rfl
 
 end Natural

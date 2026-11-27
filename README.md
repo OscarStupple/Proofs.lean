@@ -10,7 +10,13 @@ My journey through mathematics with Lean begins with the natural numbers (`ℕ`)
 
 ### Definitions and Axioms
 
-With the sole exception of zero, every natural number is defined as the successor of another natural number.
+Every natural number is defined as the successor of another natural number; with the sole exception of zero, hence the axiom:
+
+- `zero_ne_succ`: `0 ≠ succ(n)`
+
+And the inverse of a successor is a predecessor:
+
+- `pred`: `pred(succ(n)) = n`
 
 Addition is defined recursively using two fundamental axioms:
 
@@ -29,7 +35,7 @@ And so is exponentiation:
 
 ### Proved Theorems
 
-So far, I have proved the following theorem:
+So far, I have proved the following theorems:
 
 - `succ_eq_add_one`: `succ(n) = n + 1`
 - `zero_add`: `0 + n = n`
@@ -56,7 +62,12 @@ So far, I have proved the following theorem:
 - `pow_add`: `n ^ (a + b) = (n ^ a) * (n ^ b)` additivity of exponents
 - `mul_pow`: `(a * b) ^ n = (a ^ n) * (b ^ n)` distributivity of exponentiation
 - `pow_pow`: `(a ^ m) ^ n = (a ^ (m * n)` multiplicativity of exponents
+- `add_sq`: `(a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2`
 
-
+- `zero_ne_one`: `0 ≠ 1`
+- `one_ne_zero`: `1 ≠ 0`
+- `succ_ne_zero`: `succ(n) ≠ 0`
+- `succ_inj`: `succ(a) = succ(b) => a = b`
+- `succ_ne_succ`: `a ≠ b => succ(a) ≠ succ(b)`
 
 More proofs will be added in the future.

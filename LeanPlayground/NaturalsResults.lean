@@ -49,6 +49,11 @@ theorem add_right_comm (a b c : Natural) : a + b + c = a + c + b := by
   rw [add_comm b c]
   rw [← add_assoc]
 
+theorem add_left_comm (a b c : Natural) : a + (b + c) = b + (a + c) := by
+  rw [← add_assoc]
+  rw [add_comm a b]
+  rw [add_assoc]
+
 -- basic multiplication
 
 theorem mul_one (n : Natural) : n * one = n := by
@@ -205,5 +210,29 @@ theorem add_sq (a b : Natural) : (a + b) ^ two = a ^ two + two * a * b + b ^ two
   rw [add_assoc (a^two) (a*b) (a*b)]
   rw [← two_mul]
   rw [mul_assoc]
+
+-- implications
+
+theorem zero_ne_one : zero ≠ one := by
+  rw [one_eq_succ_zero]
+  apply zero_ne_succ
+
+theorem one_ne_zero : one ≠ zero := by
+  symm
+  apply zero_ne_one
+
+theorem succ_ne_zero (n : Natural) : succ n ≠ zero := by
+  symm
+  apply zero_ne_succ
+
+theorem succ_inj (a b : Natural) (h : succ a = succ b) : a = b := by
+  rw [← pred_succ a]
+  rw [h]
+  rw [pred_succ]
+
+theorem succ_ne_succ (m n : Natural) (h : m ≠ n) : succ m ≠ succ n := by
+  contrapose! h
+  apply succ_inj
+  apply h
 
 end Natural
