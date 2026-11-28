@@ -352,4 +352,46 @@ theorem le_total (x y : Natural) : x ≤ y ∨ y ≤ x := by
           rw [add_succ]
           rw [succ_add]
 
+theorem succ_le_succ (x y : Natural) (h : succ x ≤ succ y) : x ≤ y := by
+  cases h with
+  | intro n h =>
+    rw [succ_add] at h
+    apply succ_inj at h
+    rw [h]
+    use n
+
+theorem le_one (x : Natural) (h : x ≤ one) : x = zero ∨ x = one := by
+  cases x with
+  | zero =>
+    left
+    rfl
+  | succ n =>
+    rw [one_eq_succ_zero] at h
+    apply succ_le_succ at h
+    apply le_zero at h
+    rw [h]
+    right
+    rw [← one_eq_succ_zero]
+
+theorem le_two (x : Natural) (h : x ≤ two) : x = zero ∨ x = one ∨ x = two := by
+  cases x with
+  | zero =>
+    left
+    rfl
+  | succ n =>
+    rw [two_eq_succ_one] at h
+    apply succ_le_succ at h
+    apply le_one at h
+    cases h with
+    | inl h =>
+      right
+      left
+      rw [h]
+      rw [← one_eq_succ_zero]
+    | inr h =>
+      right
+      right
+      rw [h]
+      rw [← two_eq_succ_one]
+
 end Natural

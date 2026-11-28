@@ -84,5 +84,8 @@ So far, I have proved the following theorems:
 - `le_zero`: `x ≤ 0 ⇒ x = 0`
 - `le_antisymm`: `x ≤ y ∧ y ≤ x ⇒ x = y` antisymmetry of ≤
 - `le_total`: `x ≤ y ∨ y ≤ x` totality of ≤
+- `succ_le_succ`: `succ(x) ≤ succ(y) ⇒ x ≤ y`
+- `le_one`: `x ≤ 1 ⇒ x = 0 ∨ x = 1`
+- `le_two`: `x ≤ 2 ⇒ x = 0 ∨ x = 1 ∨ x = 2`
 
 More proofs will be added in the future.
