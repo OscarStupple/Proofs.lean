@@ -43,7 +43,7 @@ So far, I have proved the following theorems:
 - `add_comm`: `a + b = b + a` commutativity of addition
 - `add_assoc`: `(a + b) + c = a + (b + c)` associativity of addition
 - `add_right_comm`: `(a + b) + c = (a + c) + b`
-
+#
 - `mul_one`: `n * 1 = n`
 - `zero_mul`: `0 * n = 0`
 - `succ_mul`: `succ(a) * b = a * b + b`
@@ -52,31 +52,31 @@ So far, I have proved the following theorems:
 - `two_mul`: `2 * n = n + n`
 - `mul_add`: `a * (b + c) = a * b + a * c` distributivity of multiplication
 - `add_mul`: `(a + b) * c = a * c + b * c`
-- `mul_assoc`: `(a * b) * c = a * (b * c)` associativity of addition
-
-- `pow_one`: `0 ^ 0 = 1` controversial
+- `mul_assoc`: `(a * b) * c = a * (b * c)` associativity of multiplication
+#
+- `zero_pow_zero`: `0 ^ 0 = 1` controversial
 - `zero_pow_succ`: `0 ^ succ(n) = 0`
 - `pow_one`: `n ^ 1 = n`
 - `one_pow`: `1 ^ n = 1`
 - `pow_two`: `n ^ 2 = n * n`
 - `pow_add`: `n ^ (a + b) = (n ^ a) * (n ^ b)` additivity of exponents
 - `mul_pow`: `(a * b) ^ n = (a ^ n) * (b ^ n)` distributivity of exponentiation
-- `pow_pow`: `(a ^ m) ^ n = (a ^ (m * n)` multiplicativity of exponents
+- `pow_pow`: `(a ^ m) ^ n = (a ^ (m * n))` multiplicativity of exponents
 - `add_sq`: `(a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2`
-
+#
 - `zero_ne_one`: `0 ≠ 1`
 - `one_ne_zero`: `1 ≠ 0`
 - `succ_ne_zero`: `succ(n) ≠ 0`
 - `succ_inj`: `succ(a) = succ(b) ⇒ a = b`
 - `succ_ne_succ`: `a ≠ b ⇒ succ(a) ≠ succ(b)`
-
+#
 - `add_right_cancel`: `a + n = b + n ⇒ a = b`
 - `add_left_cancel`: `n + a = n + b ⇒ a = b`
 - `add_left_eq_self`: `a + b = b ⇒ a = 0`
-- `add_right_eq_self`: `a + b = b ⇒ a = 0`
+- `add_right_eq_self`: `a + b = a ⇒ b = 0`
 - `add_right_eq_zero`: `a + b = 0 ⇒ a = 0`
 - `add_left_eq_zero`: `a + b = 0 ⇒ b = 0`
-
+#
 - `le_refl`: `x ≤ x` reflexivity of ≤
 - `zero_le`: `0 ≤ x`
 - `le_succ_self`: `x ≤ succ(x)`
