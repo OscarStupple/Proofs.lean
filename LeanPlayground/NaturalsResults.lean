@@ -483,4 +483,66 @@ theorem mul_right_eq_self (a b : Natural) (ha : a ≠ zero) (h : a * b = a) : b 
   nth_rw 2 [← mul_one a] at h
   apply mul_left_cancel a b one ha h
 
+-- prime 2
+
+/-
+theorem prime_two : two.is_prime := by
+  unfold is_prime -- 2 ≤ 2 ∧ ∀ (a b : Natural), a ≠ one ∧ b ≠ one → a * b ≠ two
+  constructor
+  · tauto
+  intro a b h
+  cases h with
+  | intro ha hb =>
+    contrapose! ha -- perfect up to here
+    have h : a ≤ a * b := by
+      apply le_mul_right
+      rw [ha]
+      tauto
+    rw [ha] at h
+    apply le_two at h
+    cases h with
+    | inl hz =>
+      rw [hz] at ha
+      rw [zero_mul] at ha
+      tauto
+    | inr h =>
+      cases h with
+      | inl ho =>
+        rw [ho]
+      | inr ht =>
+        rw [ht] at ha
+        apply mul_right_eq_self at ha
+        · tauto
+        tauto
+-/
+
+theorem prime_two : two.is_prime := by
+  unfold is_prime -- 2 ≤ 2 ∧ ∀ (a b : Natural), a ≠ one ∧ b ≠ one → a * b ≠ two
+  constructor
+  case left =>
+    apply le_refl
+  intro a b h
+  cases h with
+  | intro ha hb =>
+    contrapose! ha
+    have h : one.succ ≠ zero := succ_ne_zero one
+    rw [← two_eq_succ_one, ← ha] at h
+    apply le_mul_right at h
+    rw [ha] at h
+    apply le_two at h
+    cases h with
+    | inl hz =>
+      rw [hz, zero_mul] at ha
+      tauto
+    | inr h =>
+      cases h with
+      | inl ho =>
+        rw [ho]
+      | inr ht =>
+        rw [ht] at ha
+        apply mul_right_eq_self at ha
+        case ha =>
+          tauto
+        tauto
+
 end Natural

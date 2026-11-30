@@ -14,11 +14,12 @@ def five  : Natural := Natural.succ four
 
 namespace Natural
 
+-- predecessors
 def pred : Natural -> Natural
 | zero => zero -- sorry
 | succ n => n
 
-
+-- addition
 def add : Natural → Natural → Natural := fun n m =>
   match m with
   |  zero => n
@@ -27,16 +28,16 @@ def add : Natural → Natural → Natural := fun n m =>
 instance instAdd : Add Natural where
   add := Natural.add
 
-
+-- multiplication
 def mul : Natural → Natural → Natural := fun n m =>
   match m with
   |  zero => zero
   |  succ m' => add (mul n m') n
 
-
 instance instMul : Mul Natural where
   mul := Natural.mul
 
+-- powers
 def pow : Natural → Natural → Natural := fun n m =>
   match m with
   |  zero => one
@@ -45,12 +46,18 @@ def pow : Natural → Natural → Natural := fun n m =>
 instance instPow : HPow Natural Natural Natural where
   hPow := Natural.pow
 
-
+-- ≤
 def le (a b : Natural) : Prop :=
   ∃ c : Natural, b = a + c
 
 instance instLE : LE Natural where
   le := Natural.le
+
+-- prime
+
+def is_prime (p : Natural) : Prop :=
+  two ≤ p ∧                            -- 'a prime number is a natural number greater than 1 ...'
+  ∀ a b : Natural, a ≠ one ∧ b ≠ one → a * b ≠ p  -- '... that is not the product of two smaller natural numbers'
 
 -- # Axioms:
 
@@ -87,5 +94,6 @@ theorem mul_succ (a b : Natural)  : a * succ b = a * b + a    := rfl
 theorem pow_zero (a : Natural)    : a ^ zero = one            := rfl
 
 theorem pow_succ (a b : Natural)  : a ^ succ b = a ^ b * a    := rfl
+
 
 end Natural

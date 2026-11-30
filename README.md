@@ -16,7 +16,7 @@ Every natural number is defined as the successor of another natural number; with
 
 And the inverse of a successor is a predecessor:
 
-- `pred`: `pred(succ(n)) = n`
+- `pred_succ`: `pred(succ(n)) = n`
 
 Addition is defined recursively using two fundamental axioms:
 
@@ -32,6 +32,10 @@ And so is exponentiation:
 
 - `pow_zero`: `n ^ 0 = 1`
 - `pow_succ`: `n ^ succ(m) = (n ^ m) * n`
+
+'A prime number is a natural number greater than 1 that is not the product of two other natural numbers' so:
+
+- `p.is_prime` when `[2 ≤ p] ∧ [∀ a b : ℕ, a ≠ 1 ∧ b ≠ 1 ⇒ a * b ≠ p]`
 
 ### Proved Theorems
 
@@ -64,5 +68,8 @@ So far, I have proved the following theorems:
 - `succ(x) ≤ succ(y) ⇒ x ≤ y`, `x ≤ 0 ⇒ x = 0`, `x ≤ 1 ⇒ x = 0 ∨ x = 1`, `x ≤ 2 ⇒ x = 0 ∨ x = 1 ∨ x = 2`
 ###
 - `a ≤ b ⇒ a * n ≤ b * n`, `a * b ≠ 0 ⇒ b ≠ 0`, `a ≠ 0 ⇒ ∃ b, a = succ(b)`, `a ≠ 0 ⇒ 1 ≤ a`, `a * b ≠ 0 ⇒ a ≤ a * b`, `a * b = 1 ⇒ a = 1`, `a ≠ 0 ∧ b ≠ 0 ⇒ a * b ≠ 0`, `a * b = 0 ⇒ a = 0 ∨ b = 0`, `a ≠ 0 ∧ a * b = a * c ⇒ b = c`, `a ≠ 0 ∧ a * b = a ⇒ b = 1`
+###
+- primality of 2 `2.is_prime`
 
-More proofs will be added in the future. My current goal is to prove that two is prime.
+
+More proofs will be added in the future.
