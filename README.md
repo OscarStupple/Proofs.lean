@@ -62,5 +62,7 @@ So far, I have proved the following theorems:
 - antisymmetry of ≤: `x ≤ y ∧ y ≤ x ⇒ x = y` 
 - totality of ≤: `x ≤ y ∨ y ≤ x`
 - `succ(x) ≤ succ(y) ⇒ x ≤ y`, `x ≤ 0 ⇒ x = 0`, `x ≤ 1 ⇒ x = 0 ∨ x = 1`, `x ≤ 2 ⇒ x = 0 ∨ x = 1 ∨ x = 2`
+###
+- `a ≤ b ⇒ a * n ≤ b * n`, `a * b ≠ 0 ⇒ b ≠ 0`, `a ≠ 0 ⇒ ∃ b, a = succ(b)`, `a ≠ 0 ⇒ 1 ≤ a`, `a * b ≠ 0 ⇒ a ≤ a * b`, `a * b = 1 ⇒ a = 1`, `a ≠ 0 ∧ b ≠ 0 ⇒ a * b ≠ 0`, `a * b = 0 ⇒ a = 0 ∨ b = 0`, `a ≠ 0 ∧ a * b = a * c ⇒ b = c`, `a ≠ 0 ∧ a * b = a ⇒ b = 1`
 
-More proofs will be added in the future.
+More proofs will be added in the future. My current goal is to prove that two is prime.

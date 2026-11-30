@@ -5,7 +5,7 @@ namespace Natural
 
 -- basic addition
 
-theorem succ_add_one (a : Natural) : succ a = a + one := by
+theorem succ_eq_add_one (a : Natural) : succ a = a + one := by
   rw [one_eq_succ_zero]
   rw [add_succ]
   rw [add_zero]
@@ -289,7 +289,7 @@ theorem zero_le (x : Natural) : zero ≤ x := by
 
 theorem le_succ_self (x : Natural) : x ≤ succ x := by
   use one
-  rw [succ_add_one]
+  rw [succ_eq_add_one]
 
 theorem le_trans (x y z : Natural) (hxy : x ≤ y) (hyz : y ≤ z) : x ≤ z := by
   cases hxy with
@@ -393,5 +393,94 @@ theorem le_two (x : Natural) (h : x ≤ two) : x = zero ∨ x = one ∨ x = two 
       right
       rw [h]
       rw [← two_eq_succ_one]
+
+-- advanced multiplication
+
+theorem mul_le_mul_right (a b n : Natural) (h : a ≤ b) : a * n ≤ b * n := by
+  cases h with
+  | intro x h =>
+    rw [h]
+    rw [add_mul]
+    use x * n
+
+theorem mul_left_ne_zero (a b : Natural) (h : a * b ≠ zero) : b ≠ zero := by
+  contrapose! h
+  rw [h]
+  rw [mul_zero]
+
+theorem eq_succ_of_ne_zero (a : Natural) (h : a ≠ zero) : ∃ b, a = succ b := by
+  cases a with
+  | zero =>
+    tauto
+  | succ a' =>
+    use a'
+
+theorem one_le_of_ne_zero (a : Natural) (h : a ≠ zero) : one ≤ a := by
+  apply eq_succ_of_ne_zero at h
+  cases h with
+  | intro b h =>
+    rw [h]
+    use b
+    rw [add_comm]
+    rw [succ_eq_add_one]
+
+theorem le_mul_right (a b : Natural) (h : a * b ≠ zero) : a ≤ a * b := by
+  apply mul_left_ne_zero at h
+  apply one_le_of_ne_zero at h
+  apply mul_le_mul_right one b a at h
+  rw [one_mul] at h
+  rw [mul_comm]
+  apply h
+
+theorem mul_right_eq_one (a b : Natural) (h : a * b = one) : a = one := by
+  have h2 : a * b ≠ zero := by
+    rw [h]
+    tauto
+  apply le_mul_right at h2
+  rw [h] at h2
+  apply le_one at h2
+  cases h2 with
+  | inl hl =>
+    rw [hl] at h
+    rw [zero_mul] at h
+    tauto
+  | inr hr =>
+    apply hr
+
+theorem mul_ne_zero (a b : Natural) (ha : a ≠ zero) (hb : b ≠ zero) : a * b ≠ zero := by
+  contrapose! ha
+  apply eq_succ_of_ne_zero at hb
+  cases hb with
+  | intro b' hb =>
+    rw [hb] at ha
+    rw [mul_succ] at ha
+    apply add_left_eq_zero at ha
+    apply ha
+
+theorem mul_eq_zero (a b : Natural) (h : a * b = zero) : a = zero ∨ b = zero := by
+  have h2 := mul_ne_zero a b
+  tauto
+
+theorem mul_left_cancel (a b c : Natural) (ha : a ≠ zero) (h : a * b = a * c) : b = c := by
+  induction b generalizing c with
+  | zero =>
+    rw [mul_zero] at h
+    have h2 := mul_eq_zero a c
+    tauto
+  | succ b' ih =>
+    cases c with
+    | zero =>
+      rw [mul_zero] at h
+      have h2 := mul_eq_zero a (succ b')
+      tauto
+    | succ c' =>
+      repeat rw [mul_succ] at h
+      apply add_right_cancel at h
+      apply ih at h
+      rw [h]
+
+theorem mul_right_eq_self (a b : Natural) (ha : a ≠ zero) (h : a * b = a) : b = one := by
+  nth_rw 2 [← mul_one a] at h
+  apply mul_left_cancel a b one ha h
 
 end Natural
